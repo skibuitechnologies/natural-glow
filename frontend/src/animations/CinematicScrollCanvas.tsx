@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowRight, Activity, SkipForward } from 'lucide-react';
 import { AnimationScene, AnimationSequence, ServiceItem } from '../types/salon';
-import { formatINR } from '../services/api';
+import { formatINR, withBase } from '../services/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -177,7 +177,7 @@ const IS_DEV = import.meta.env.DEV;
 const DAMPING_LAMBDA = 16; // Snappy, crisp frame-rate-independent damping
 const MAX_CONCURRENT_LOADS = 4; // Keep mobile CPU & network responsive on first load
 const START_FRAME_OFFSET = 24; // Start from frame_0025.webp (1-based frame 025)
-const INSTANT_POSTER_URL = '/animations/first/frame_0025.webp';
+const INSTANT_POSTER_URL = withBase('animations/first/frame_0025.webp');
 
 export const CinematicScrollCanvas: React.FC<Props> = ({
   sequences,
@@ -237,7 +237,7 @@ export const CinematicScrollCanvas: React.FC<Props> = ({
         // Mark sequence boundaries (except frame 0) and detected hard cuts so blending never ghosts
         const isCutBefore = (seqOrder > 0 && idx === 0) || cutSet.has(idx);
         out.push({
-          url: `${seq.assetPath}/${fname}`,
+          url: withBase(`${seq.assetPath}/${fname}`),
           seqId: seq.id,
           localIndex: idx,
           isCutBefore,

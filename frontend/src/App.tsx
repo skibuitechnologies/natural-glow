@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
 import { SalonProvider } from './store/SalonContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -37,9 +37,14 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  // Use HashRouter on GitHub Pages so refreshing /services or /admin never 404s;
+  // use clean BrowserRouter URLs on Hostinger / local dev.
+  const isGhPages = import.meta.env.BASE_URL !== '/';
+  const Router = isGhPages ? HashRouter : BrowserRouter;
+
   return (
     <SalonProvider>
-      <BrowserRouter>
+      <Router>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<PublicLayout><HomePage /></PublicLayout>} />
@@ -48,7 +53,7 @@ export default function App() {
             <Route path="/admin" element={<AdminDashboardPage />} />
           </Routes>
         </Suspense>
-      </BrowserRouter>
+      </Router>
     </SalonProvider>
   );
 }

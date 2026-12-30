@@ -18,8 +18,14 @@ export function buildWhatsAppLink(phone: string, message: string): string {
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
+export function withBase(path: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  const clean = path.startsWith('/') ? path.slice(1) : path;
+  return `${base}${clean}`;
+}
+
 export async function fetchAnimationManifest(): Promise<AnimationManifest> {
-  const res = await fetch('/animations/manifest.json', { cache: 'no-cache' });
+  const res = await fetch(withBase('animations/manifest.json'), { cache: 'no-cache' });
   if (!res.ok) {
     throw new Error('Unable to load animation manifest');
   }

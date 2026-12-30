@@ -1,0 +1,12 @@
+node_modules/
+frontend/dist/
+backend/vendor/
+backend/.env
+backend/storage/*.key
+backend/storage/logs/*.log
+print-bridge/config.json
+print-bridge/__pycache__/
+animations/*.zip
+*.pyc
+.DS_Store
+Thumbs.db

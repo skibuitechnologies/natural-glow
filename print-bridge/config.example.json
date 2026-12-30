@@ -1,0 +1,14 @@
+{
+  "api_base_url": "https://your-domain.com/api/v1",
+  "pairing_token": "REPLACE_WITH_TOKEN_FROM_ADMIN_PRINTER_SETTINGS",
+  "poll_interval_seconds": 3,
+  "local_status_port": 19100,
+  "default_paper_width": "80mm",
+  "connection_type": "usb_spooler",
+  "windows_printer_name": "",
+  "lan_ip": "",
+  "lan_port": 9100,
+  "encoding": "utf-8",
+  "auto_cut": true,
+  "verify_tls": true
+}
